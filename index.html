@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VivaahSetu - India's most trusted matrimonial platform. Find your perfect life partner with AI-powered matching, verified profiles, and family-trusted connections." />
+  <title>VivaahSetu | Find Your Perfect Life Partner</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <!-- Swiper -->
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<!-- Page Loader -->
+<div id="page-loader">
+  <div class="loader-content">
+    <div class="loader-logo">Vivaah<span>Setu</span></div>
+    <div class="loader-spinner"></div>
+  </div>
+</div>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress"></div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar-main navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Vivaah<span class="brand-gold">Setu</span></a>
+    <div class="d-flex align-items-center gap-2 d-lg-none">
+      <button class="dark-mode-toggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+        <span style="color:#fff;font-size:1.4rem;"><i class="fas fa-bars"></i></span>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="profiles.html">Browse Profiles</a></li>
+        <li class="nav-item"><a class="nav-link" href="membership.html">Membership</a></li>
+        <li class="nav-item"><a class="nav-link" href="stories.html">Success Stories</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <button class="dark-mode-toggle d-none d-lg-flex" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+        <a href="login.html" class="nav-link btn-nav-login">Login</a>
+        <a href="register.html" class="btn-nav-register">Register Free</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO SECTION ===================== -->
+<section class="hero-section">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="floating-hearts">
+    <span class="heart">♥</span><span class="heart">💍</span>
+    <span class="heart">♥</span><span class="heart">✨</span><span class="heart">♥</span>
+  </div>
+  <div class="container hero-content">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <span class="hero-badge"><i class="fas fa-star"></i> India's #1 Matrimonial Platform</span>
+        <h1 class="hero-title">
+          Find Your Perfect <span class="gold-text"><span class="typing-text">Life Partner</span><span class="typing-cursor"></span></span>
+        </h1>
+        <p class="hero-subtitle">Where Families Connect with Trust, Love & Forever Bonds. AI-powered matchmaking for your perfect union.</p>
+        <div class="hero-buttons">
+          <a href="register.html" class="btn-hero-primary"><i class="fas fa-heart"></i> Create Profile</a>
+          <a href="profiles.html" class="btn-hero-secondary"><i class="fas fa-search"></i> Explore Matches</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><span class="stat-num">50K+</span><span class="stat-label">Happy Couples</span></div>
+          <div class="stat-item"><span class="stat-num">5L+</span><span class="stat-label">Verified Profiles</span></div>
+          <div class="stat-item"><span class="stat-num">200+</span><span class="stat-label">Cities</span></div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+        <div class="hero-image-card">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=80" alt="Happy Indian Couple" loading="eager" />
+          <div class="hero-card-badge">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&q=80" alt="Profile" class="hero-card-avatar" />
+            <div class="hero-card-info">
+              <h6>Priya & Arjun</h6>
+              <p>Matched on VivaahSetu • Delhi</p>
+            </div>
+            <span class="match-badge">98% Match</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-mouse"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- Trust Strip -->
+<div class="trust-strip">
+  <div class="container overflow-hidden">
+    <div class="trust-strip-inner">
+      <span class="trust-strip-item"><i class="fas fa-shield-alt"></i> 100% Verified Profiles</span>
+      <span class="trust-strip-item"><i class="fas fa-lock"></i> Privacy Protected</span>
+      <span class="trust-strip-item"><i class="fas fa-robot"></i> AI-Powered Matching</span>
+      <span class="trust-strip-item"><i class="fas fa-heart"></i> 50,000+ Happy Couples</span>
+      <span class="trust-strip-item"><i class="fas fa-certificate"></i> ISO Certified Platform</span>
+      <span class="trust-strip-item"><i class="fas fa-phone"></i> 24/7 Customer Support</span>
+      <!-- Duplicate for infinite loop -->
+      <span class="trust-strip-item"><i class="fas fa-shield-alt"></i> 100% Verified Profiles</span>
+      <span class="trust-strip-item"><i class="fas fa-lock"></i> Privacy Protected</span>
+      <span class="trust-strip-item"><i class="fas fa-robot"></i> AI-Powered Matching</span>
+      <span class="trust-strip-item"><i class="fas fa-heart"></i> 50,000+ Happy Couples</span>
+      <span class="trust-strip-item"><i class="fas fa-certificate"></i> ISO Certified Platform</span>
+      <span class="trust-strip-item"><i class="fas fa-phone"></i> 24/7 Customer Support</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SMART SEARCH SECTION ===================== -->
+<section class="search-section">
+  <div class="container">
+    <div class="text-center mb-4" data-aos="fade-up">
+      <span class="section-tag"><i class="fas fa-magic"></i> Smart Search</span>
+      <h2 class="section-title">Find Your <span class="gold-accent">Perfect Match</span></h2>
+      <p class="section-subtitle mx-auto">Use our advanced filters to discover your ideal life partner from thousands of verified profiles.</p>
+    </div>
+    <div class="search-glass-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="row g-3">
+        <div class="col-md-4 col-lg-2">
+          <div class="search-field-group">
+            <label>Religion</label>
+            <select><option value="">Any Religion</option><option>Hindu</option><option>Muslim</option><option>Christian</option><option>Sikh</option><option>Jain</option><option>Buddhist</option></select>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-2">
+          <div class="search-field-group">
+            <label>Age Range</label>
+            <select><option value="">Any Age</option><option>20-25</option><option>25-30</option><option>30-35</option><option>35-40</option><option>40+</option></select>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-2">
+          <div class="search-field-group">
+            <label>Profession</label>
+            <select><option value="">Any Profession</option><option>Engineer</option><option>Doctor</option><option>CA/Finance</option><option>Business</option><option>Teacher</option><option>Government</option></select>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-2">
+          <div class="search-field-group">
+            <label>City</label>
+            <select><option value="">Any City</option><option>Mumbai</option><option>Delhi</option><option>Bangalore</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-2">
+          <div class="search-field-group">
+            <label>Education</label>
+            <select><option value="">Any Education</option><option>B.Tech/B.E.</option><option>MBBS/MD</option><option>MBA</option><option>CA</option><option>B.Com</option><option>BA/B.Sc</option></select>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg-2">
+          <div class="search-field-group">
+            <label>Language</label>
+            <select><option value="">Any Language</option><option>Hindi</option><option>Tamil</option><option>Telugu</option><option>Kannada</option><option>Marathi</option><option>Bengali</option></select>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+        </div>
+        <div class="col-12 mt-2">
+          <button class="btn-search-main"><i class="fas fa-search"></i> Search Your Perfect Match</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PREMIUM PROFILE SLIDER ===================== -->
+<section class="profiles-section section-padding">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag"><i class="fas fa-users"></i> Featured Profiles</span>
+      <h2 class="section-title">Meet Today's <span class="maroon-accent">Top Matches</span></h2>
+      <p class="section-subtitle mx-auto">Explore handpicked verified profiles matching your preferences.</p>
+    </div>
+    <div class="swiper profile-swiper" data-aos="fade-up" data-aos-delay="100">
+      <div class="swiper-wrapper">
+        <!-- Profile Cards -->
+        <div class="swiper-slide">
+          <div class="profile-card">
+            <div class="profile-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1494790108755-2616b612e1c7?w=400&q=80" alt="Priya Sharma" class="profile-img" />
+              <span class="profile-match-badge">💎 96% Match</span>
+              <span class="profile-verified"><i class="fas fa-check"></i> Verified</span>
+              <button class="profile-fav" aria-label="Add to favorites"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="profile-body">
+              <h4 class="profile-name">Priya Sharma</h4>
+              <div class="profile-meta">
+                <span><i class="fas fa-birthday-cake"></i> 26 yrs</span>
+                <span><i class="fas fa-briefcase"></i> Software Engineer</span>
+                <span><i class="fas fa-map-marker-alt"></i> Delhi</span>
+              </div>
+              <div class="profile-interests">
+                <span class="interest-tag">Travel</span><span class="interest-tag">Music</span><span class="interest-tag">Yoga</span>
+              </div>
+              <button class="btn-connect">Connect Now</button>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="profile-card">
+            <div class="profile-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Rohit Verma" class="profile-img" />
+              <span class="profile-match-badge">💎 94% Match</span>
+              <span class="profile-verified"><i class="fas fa-check"></i> Verified</span>
+              <button class="profile-fav" aria-label="Add to favorites"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="profile-body">
+              <h4 class="profile-name">Rohit Verma</h4>
+              <div class="profile-meta">
+                <span><i class="fas fa-birthday-cake"></i> 29 yrs</span>
+                <span><i class="fas fa-briefcase"></i> Doctor (MBBS)</span>
+                <span><i class="fas fa-map-marker-alt"></i> Mumbai</span>
+              </div>
+              <div class="profile-interests">
+                <span class="interest-tag">Cricket</span><span class="interest-tag">Cooking</span><span class="interest-tag">Reading</span>
+              </div>
+              <button class="btn-connect">Connect Now</button>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="profile-card">
+            <div class="profile-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&q=80" alt="Ananya Patel" class="profile-img" />
+              <span class="profile-match-badge">💎 92% Match</span>
+              <span class="profile-verified"><i class="fas fa-check"></i> Verified</span>
+              <button class="profile-fav" aria-label="Add to favorites"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="profile-body">
+              <h4 class="profile-name">Ananya Patel</h4>
+              <div class="profile-meta">
+                <span><i class="fas fa-birthday-cake"></i> 25 yrs</span>
+                <span><i class="fas fa-briefcase"></i> CA / Finance</span>
+                <span><i class="fas fa-map-marker-alt"></i> Ahmedabad</span>
+              </div>
+              <div class="profile-interests">
+                <span class="interest-tag">Dance</span><span class="interest-tag">Art</span><span class="interest-tag">Finance</span>
+              </div>
+              <button class="btn-connect">Connect Now</button>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="profile-card">
+            <div class="profile-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80" alt="Aarav Singh" class="profile-img" />
+              <span class="profile-match-badge">💎 91% Match</span>
+              <span class="profile-verified"><i class="fas fa-check"></i> Verified</span>
+              <button class="profile-fav" aria-label="Add to favorites"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="profile-body">
+              <h4 class="profile-name">Aarav Singh</h4>
+              <div class="profile-meta">
+                <span><i class="fas fa-birthday-cake"></i> 31 yrs</span>
+                <span><i class="fas fa-briefcase"></i> IAS Officer</span>
+                <span><i class="fas fa-map-marker-alt"></i> Jaipur</span>
+              </div>
+              <div class="profile-interests">
+                <span class="interest-tag">Hiking</span><span class="interest-tag">Photography</span><span class="interest-tag">IAS</span>
+              </div>
+              <button class="btn-connect">Connect Now</button>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="profile-card">
+            <div class="profile-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&q=80" alt="Kavya Reddy" class="profile-img" />
+              <span class="profile-match-badge">💎 89% Match</span>
+              <span class="profile-verified"><i class="fas fa-check"></i> Verified</span>
+              <button class="profile-fav" aria-label="Add to favorites"><i class="far fa-heart"></i></button>
+            </div>
+            <div class="profile-body">
+              <h4 class="profile-name">Kavya Reddy</h4>
+              <div class="profile-meta">
+                <span><i class="fas fa-birthday-cake"></i> 27 yrs</span>
+                <span><i class="fas fa-briefcase"></i> MBA - Marketing</span>
+                <span><i class="fas fa-map-marker-alt"></i> Hyderabad</span>
+              </div>
+              <div class="profile-interests">
+                <span class="interest-tag">Movies</span><span class="interest-tag">Fitness</span><span class="interest-tag">Travel</span>
+              </div>
+              <button class="btn-connect">Connect Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination profile-pagination mt-4"></div>
+      <div class="swiper-button-next profile-next"></div>
+      <div class="swiper-button-prev profile-prev"></div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="profiles.html" class="btn-primary-luxury"><i class="fas fa-search"></i> View All Profiles</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AI COMPATIBILITY SECTION ===================== -->
+<section class="ai-section">
+  <div class="ai-bg-orb ai-bg-orb-1"></div>
+  <div class="ai-bg-orb ai-bg-orb-2"></div>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <span class="section-tag"><i class="fas fa-robot"></i> AI Technology</span>
+        <h2 class="section-title">Smart <span class="gold-accent">AI Matching</span></h2>
+        <p class="section-subtitle">Our advanced AI analyses 200+ compatibility factors to find your perfect soulmate. Science-backed. Heart-approved.</p>
+        <div class="row g-3 mt-3">
+          <div class="col-6">
+            <div class="ai-card">
+              <div class="ai-card-icon">🧠</div>
+              <h5>Personality Match</h5>
+              <p>Deep personality analysis across 50+ traits for true compatibility.</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="ai-card">
+              <div class="ai-card-icon">💫</div>
+              <h5>Value Alignment</h5>
+              <p>Matches based on shared values, traditions & life goals.</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="ai-card">
+              <div class="ai-card-icon">🌟</div>
+              <h5>Career Sync</h5>
+              <p>Aligns professional ambitions & lifestyle expectations.</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="ai-card">
+              <div class="ai-card-icon">🏠</div>
+              <h5>Family Fit</h5>
+              <p>Evaluates family background & cultural compatibility.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left" data-aos-delay="150">
+        <div class="row g-4 justify-content-center">
+          <div class="col-4 text-center">
+            <div class="compat-circle" data-pct="96" style="--pct: 0%">
+              <div class="compat-inner">
+                <span class="compat-pct">96%</span>
+                <span class="compat-label">Values</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-4 text-center">
+            <div class="compat-circle" data-pct="92" style="--pct: 0%">
+              <div class="compat-inner">
+                <span class="compat-pct">92%</span>
+                <span class="compat-label">Lifestyle</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-4 text-center">
+            <div class="compat-circle" data-pct="88" style="--pct: 0%">
+              <div class="compat-inner">
+                <span class="compat-pct">88%</span>
+                <span class="compat-label">Goals</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 text-center mt-2">
+            <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(212,175,55,0.2);border-radius:16px;padding:1.5rem;">
+              <div style="font-family:'Playfair Display',serif;color:#fff;font-size:1.2rem;margin-bottom:0.5rem;">Your Overall Match Score</div>
+              <div style="font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:800;color:var(--royal-gold);">94%</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:0.8rem;">Based on 200+ compatibility parameters</div>
+              <a href="register.html" class="btn-gold mt-3 d-inline-flex" style="border-radius:50px;padding:0.7rem 2rem;">
+                <i class="fas fa-magic"></i> Get Your Match Score
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRUST & COUNTERS ===================== -->
+<section class="trust-section section-padding">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag"><i class="fas fa-shield-alt"></i> Trusted Platform</span>
+      <h2 class="section-title">Trusted by <span class="maroon-accent">Millions</span> of Families</h2>
+    </div>
+    <div class="row g-3 mb-5">
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+        <div class="trust-badge">
+          <div class="trust-badge-icon"><i class="fas fa-user-check"></i></div>
+          <div><h6>100% Verified</h6><p>Every profile manually verified by our team</p></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="trust-badge">
+          <div class="trust-badge-icon"><i class="fas fa-lock"></i></div>
+          <div><h6>Privacy First</h6><p>Photos & contact details fully protected</p></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="trust-badge">
+          <div class="trust-badge-icon"><i class="fas fa-certificate"></i></div>
+          <div><h6>ISO Certified</h6><p>ISO 27001 certified for data security</p></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="trust-badge">
+          <div class="trust-badge-icon"><i class="fas fa-headset"></i></div>
+          <div><h6>24/7 Support</h6><p>Dedicated matrimonial experts available</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="counters-section">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-lg-3" data-aos="zoom-in">
+        <div class="counter-item">
+          <div class="counter-icon"><i class="fas fa-heart"></i></div>
+          <span class="counter-num" data-target="50000" data-suffix="+">0+</span>
+          <p class="counter-label">Happy Couples</p>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+        <div class="counter-item">
+          <div class="counter-icon"><i class="fas fa-users"></i></div>
+          <span class="counter-num" data-target="500000" data-suffix="+">0+</span>
+          <p class="counter-label">Verified Profiles</p>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+        <div class="counter-item">
+          <div class="counter-icon"><i class="fas fa-ring"></i></div>
+          <span class="counter-num" data-target="35000" data-suffix="+">0+</span>
+          <p class="counter-label">Successful Marriages</p>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+        <div class="counter-item">
+          <div class="counter-icon"><i class="fas fa-star"></i></div>
+          <span class="counter-num" data-target="125000" data-suffix="+">0+</span>
+          <p class="counter-label">Daily Active Users</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SUCCESS STORIES ===================== -->
+<section class="stories-section section-padding">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag"><i class="fas fa-book-open"></i> Love Stories</span>
+      <h2 class="section-title">Real <span class="gold-accent">Success Stories</span></h2>
+      <p class="section-subtitle mx-auto">Thousands of couples found their perfect match through VivaahSetu. Read their beautiful journey.</p>
+    </div>
+    <div class="swiper stories-swiper" data-aos="fade-up" data-aos-delay="100">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="story-card">
+            <div class="story-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Priya & Arjun" class="story-img" />
+              <div class="story-overlay">
+                <div><div class="story-couple-name">Priya & Arjun Sharma</div><div class="story-date">💍 Married: March 2024 • Delhi</div></div>
+              </div>
+            </div>
+            <div class="story-body">
+              <p class="story-quote">"We matched on VivaahSetu in October 2023. Within 3 months, we met our families and knew instantly. Today, we are happily married and grateful every day."</p>
+              <div class="story-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="story-card">
+            <div class="story-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80" alt="Riya & Rahul" class="story-img" />
+              <div class="story-overlay">
+                <div><div class="story-couple-name">Riya & Rahul Mehta</div><div class="story-date">💍 Married: June 2024 • Mumbai</div></div>
+              </div>
+            </div>
+            <div class="story-body">
+              <p class="story-quote">"The AI compatibility score was 97% for us! We were skeptical at first, but it turned out to be absolutely true. Best decision of our lives!"</p>
+              <div class="story-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="story-card">
+            <div class="story-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=600&q=80" alt="Sneha & Karthik" class="story-img" />
+              <div class="story-overlay">
+                <div><div class="story-couple-name">Sneha & Karthik Iyer</div><div class="story-date">💍 Married: January 2025 • Bangalore</div></div>
+              </div>
+            </div>
+            <div class="story-body">
+              <p class="story-quote">"From different states and communities, VivaahSetu helped our families understand each other beautifully. Our inter-community marriage was a dream wedding!"</p>
+              <div class="story-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination stories-pagination mt-4"></div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="stories.html" class="btn-outline-luxury"><i class="fas fa-book-heart"></i> Read All Stories</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WEDDING GALLERY ===================== -->
+<section class="gallery-section">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag"><i class="fas fa-camera"></i> Wedding Gallery</span>
+      <h2 class="section-title">Celebrating <span class="maroon-accent">Beautiful Unions</span></h2>
+    </div>
+    <div class="gallery-grid" data-aos="fade-up" data-aos-delay="100">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=500&q=80" alt="Wedding" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=500&q=80" alt="Indian Wedding" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=500&q=80" alt="Couple" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=500&q=80" alt="Wedding Ceremony" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=500&q=80" alt="Bride" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=500&q=80" alt="Wedding Decor" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1518895312237-a9e23508077d?w=500&q=80" alt="Couple Portrait" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1504703395950-b89145a5425b?w=500&q=80" alt="Wedding Flowers" loading="lazy" />
+        <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Lightbox -->
+<div id="lightbox" class="lightbox">
+  <span class="lightbox-close"><i class="fas fa-times"></i></span>
+  <img id="lightbox-img" src="" alt="Gallery" />
+</div>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="testimonials-section section-padding">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag"><i class="fas fa-quote-left"></i> Testimonials</span>
+      <h2 class="section-title">What <span class="gold-accent">Families Say</span></h2>
+    </div>
+    <div class="swiper testimonials-swiper" data-aos="fade-up" data-aos-delay="100">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide py-3">
+          <div class="testimonial-card">
+            <span class="testimonial-quote-icon">"</span>
+            <p class="testimonial-text">VivaahSetu is truly the best matrimonial platform I've used. The verification process gave us complete trust, and the AI matching is incredibly accurate.</p>
+            <div class="testimonial-user">
+              <img src="https://images.unsplash.com/photo-1494790108755-2616b612e1c7?w=100&q=80" alt="User" class="testimonial-avatar" />
+              <div>
+                <div class="testimonial-name">Sunita Agarwal</div>
+                <div class="testimonial-location">Jaipur, Rajasthan</div>
+                <div class="testimonial-stars">★★★★★</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide py-3">
+          <div class="testimonial-card">
+            <span class="testimonial-quote-icon">"</span>
+            <p class="testimonial-text">My son found his life partner through VivaahSetu within just 2 months! The profiles are genuine and the support team was always helpful throughout.</p>
+            <div class="testimonial-user">
+              <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=100&q=80" alt="User" class="testimonial-avatar" />
+              <div>
+                <div class="testimonial-name">Ramesh Khurana</div>
+                <div class="testimonial-location">Ludhiana, Punjab</div>
+                <div class="testimonial-stars">★★★★★</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide py-3">
+          <div class="testimonial-card">
+            <span class="testimonial-quote-icon">"</span>
+            <p class="testimonial-text">As a working professional, I was sceptical about online matrimony. But VivaahSetu's detailed profiles and video calling feature made it feel personal and real.</p>
+            <div class="testimonial-user">
+              <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80" alt="User" class="testimonial-avatar" />
+              <div>
+                <div class="testimonial-name">Meera Nair</div>
+                <div class="testimonial-location">Kochi, Kerala</div>
+                <div class="testimonial-stars">★★★★★</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination testimonials-pagination mt-4"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ SECTION ===================== -->
+<section class="faq-section section-padding">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5" data-aos="fade-right">
+        <span class="section-tag"><i class="fas fa-question-circle"></i> FAQ</span>
+        <h2 class="section-title">Frequently Asked <span class="maroon-accent">Questions</span></h2>
+        <p class="section-subtitle">Everything you need to know about VivaahSetu's matchmaking process.</p>
+        <a href="contact.html" class="btn-primary-luxury mt-4"><i class="fas fa-headset"></i> Still Have Questions?</a>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="faq-item active">
+          <div class="faq-question"><h6>How does VivaahSetu verify profiles?</h6><span class="faq-icon"><i class="fas fa-plus"></i></span></div>
+          <div class="faq-answer"><p>We verify profiles through government ID checks, phone verification, and optional video verification. Our dedicated team manually reviews each profile to ensure authenticity.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question"><h6>Is my personal information safe on VivaahSetu?</h6><span class="faq-icon"><i class="fas fa-plus"></i></span></div>
+          <div class="faq-answer"><p>Absolutely. We use enterprise-grade encryption and are ISO 27001 certified. Your photos and contact details are only shared with your explicit permission.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question"><h6>How does the AI matching algorithm work?</h6><span class="faq-icon"><i class="fas fa-plus"></i></span></div>
+          <div class="faq-answer"><p>Our AI analyses 200+ compatibility parameters including personality traits, values, lifestyle preferences, career goals, and family background to find your most compatible matches.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question"><h6>Can I use VivaahSetu for free?</h6><span class="faq-icon"><i class="fas fa-plus"></i></span></div>
+          <div class="faq-answer"><p>Yes! You can create a profile, browse matches, and send up to 10 connection requests for free. Premium plans offer unlimited access and advanced features.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question"><h6>How do I get started on VivaahSetu?</h6><span class="faq-icon"><i class="fas fa-plus"></i></span></div>
+          <div class="faq-answer"><p>Simply register for free, create your detailed profile with photos, set your partner preferences, and our AI will start suggesting compatible matches immediately.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NEWSLETTER ===================== -->
+<section class="newsletter-section">
+  <div class="container text-center" data-aos="zoom-in">
+    <span class="section-tag" style="color:var(--royal-gold);"><i class="fas fa-envelope"></i> Newsletter</span>
+    <h2 class="section-title mt-2">Stay Connected with <span class="gold-accent">Love Stories</span></h2>
+    <p class="section-subtitle mx-auto mb-4">Subscribe for match suggestions, success stories & relationship tips delivered weekly.</p>
+    <form id="newsletter-form" class="d-flex justify-content-center">
+      <div class="newsletter-input-group">
+        <input type="email" class="newsletter-input" placeholder="Enter your email address" required />
+        <button type="submit" class="btn-newsletter"><i class="fas fa-paper-plane"></i> Subscribe</button>
+      </div>
+    </form>
+    <p style="color:rgba(255,255,255,0.4);font-size:0.78rem;margin-top:1rem;">No spam ever. Unsubscribe anytime. Privacy guaranteed.</p>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand-logo">Vivaah<span class="gold">Setu</span></div>
+        <p class="footer-tagline">India's most trusted matrimonial platform where families connect with trust, love, and forever bonds. AI-powered matchmaking for your perfect union.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <h5 class="footer-heading">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right me-2" style="font-size:0.7rem;color:var(--royal-gold)"></i>Home</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right me-2" style="font-size:0.7rem;color:var(--royal-gold)"></i>About Us</a></li>
+          <li><a href="profiles.html"><i class="fas fa-chevron-right me-2" style="font-size:0.7rem;color:var(--royal-gold)"></i>Browse Profiles</a></li>
+          <li><a href="membership.html"><i class="fas fa-chevron-right me-2" style="font-size:0.7rem;color:var(--royal-gold)"></i>Membership</a></li>
+          <li><a href="stories.html"><i class="fas fa-chevron-right me-2" style="font-size:0.7rem;color:var(--royal-gold)"></i>Success Stories</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right me-2" style="font-size:0.7rem;color:var(--royal-gold)"></i>Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <h5 class="footer-heading">Company</h5>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right me-2" style="font-size:0.7rem;color:var(--royal-gold)"></i>Our Story</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right me-2" style="font-size:0.7rem;color:var(--royal-gold)"></i>Careers</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right me-2" style="font-size:0.7rem;color:var(--royal-gold)"></i>Press</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right me-2" style="font-size:0.7rem;color:var(--royal-gold)"></i>Privacy Policy</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right me-2" style="font-size:0.7rem;color:var(--royal-gold)"></i>Terms of Service</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right me-2" style="font-size:0.7rem;color:var(--royal-gold)"></i>Safety Tips</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <h5 class="footer-heading">Contact Us</h5>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>VivaahSetu HQ, Cyber City, Gurugram, Haryana 122002</span></div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i><span>+91 98765 43210</span></div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>support@vivaahsetu.com</span></div>
+        <div class="mt-3">
+          <a href="#" class="footer-app-btn">
+            <i class="fab fa-apple"></i>
+            <span><span class="footer-app-label">Download on the</span><span class="footer-app-name">App Store</span></span>
+          </a>
+          <a href="#" class="footer-app-btn">
+            <i class="fab fa-google-play"></i>
+            <span><span class="footer-app-label">Get it on</span><span class="footer-app-name">Google Play</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2026 <span>VivaahSetu</span> | Designed & Developed by <span>Shubham Narware</span></p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a><a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Buttons -->
+<a href="https://wa.me/919876543210" class="whatsapp-btn" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<button class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
