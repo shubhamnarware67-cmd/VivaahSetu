@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Profiles | VivaahSetu</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" /><link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .profiles-page { background: var(--cream-white); padding-top: 90px; }
+    [data-theme="dark"] .profiles-page { background: #0f0f1a; }
+    .profiles-header { background: var(--gradient-primary); padding: 3rem 0; }
+    .search-bar-profiles { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 50px; display: flex; align-items: center; padding: 0.5rem 0.5rem 0.5rem 1.5rem; max-width: 600px; }
+    .search-bar-profiles input { background: none; border: none; color: #fff; font-family: var(--font-body); flex: 1; font-size: 0.95rem; }
+    .search-bar-profiles input::placeholder { color: rgba(255,255,255,0.6); }
+    .search-bar-profiles input:focus { outline: none; }
+    .search-bar-profiles button { background: #fff; color: var(--royal-maroon); border: none; border-radius: 50px; padding: 0.6rem 1.5rem; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: var(--transition); }
+    .search-bar-profiles button:hover { background: var(--royal-gold); color: var(--elegant-dark); }
+    .list-view .profile-card { display: flex; flex-direction: row; }
+    .list-view .profile-img-wrapper { width: 160px; flex-shrink: 0; height: auto; min-height: 180px; }
+    .list-view .profile-body { flex: 1; }
+  </style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-content"><div class="loader-logo">Vivaah<span>Setu</span></div><div class="loader-spinner"></div></div></div>
+<div id="scroll-progress"></div>
+
+<!-- Navbar -->
+<nav class="navbar-main navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Vivaah<span class="brand-gold">Setu</span></a>
+    <div class="d-flex align-items-center gap-2 d-lg-none"><button class="dark-mode-toggle"><i class="fas fa-moon"></i></button><button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span style="color:#fff;font-size:1.4rem;"><i class="fas fa-bars"></i></span></button></div>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="profiles.html">Browse Profiles</a></li>
+        <li class="nav-item"><a class="nav-link" href="membership.html">Membership</a></li>
+        <li class="nav-item"><a class="nav-link" href="stories.html">Success Stories</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2"><button class="dark-mode-toggle d-none d-lg-flex"><i class="fas fa-moon"></i></button><a href="login.html" class="nav-link btn-nav-login">Login</a><a href="register.html" class="btn-nav-register">Register Free</a></div>
+    </div>
+  </div>
+</nav>
+
+<!-- Header -->
+<div class="profiles-header">
+  <div class="container">
+    <div class="row align-items-center g-3">
+      <div class="col-lg-6">
+        <h1 style="font-family:var(--font-heading);color:#fff;font-size:2rem;font-weight:800;margin-bottom:0.5rem;">Browse <span style="color:var(--royal-gold)">Verified Profiles</span></h1>
+        <p style="color:rgba(255,255,255,0.75);font-size:0.9rem;">Discover your perfect match from 5,00,000+ verified profiles</p>
+      </div>
+      <div class="col-lg-6">
+        <div class="search-bar-profiles">
+          <input type="text" placeholder="Search by name, profession, city..." />
+          <button><i class="fas fa-search me-1"></i> Search</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="profiles-page">
+  <div class="container py-4">
+    <div class="row g-4">
+      <!-- Sidebar Filters -->
+      <div class="col-lg-3">
+        <div class="filter-sidebar" data-aos="fade-right">
+          <div class="filter-title"><i class="fas fa-sliders-h me-2" style="color:var(--royal-maroon)"></i>Filter Profiles</div>
+          <div class="filter-group"><label>Religion</label><select><option value="">All Religions</option><option>Hindu</option><option>Muslim</option><option>Christian</option><option>Sikh</option><option>Jain</option><option>Buddhist</option></select></div>
+          <div class="filter-group"><label>Gender</label><select><option value="">All</option><option>Male</option><option>Female</option></select></div>
+          <div class="filter-group"><label>Age Range</label><div style="display:flex;gap:0.5rem;margin-bottom:0.5rem;"><input type="number" id="age-min" value="21" min="18" max="60" style="width:50%;padding:0.4rem;border:1.5px solid rgba(139,30,63,0.15);border-radius:6px;font-size:0.8rem;text-align:center;" /><input type="number" id="age-max" value="35" min="18" max="60" style="width:50%;padding:0.4rem;border:1.5px solid rgba(139,30,63,0.15);border-radius:6px;font-size:0.8rem;text-align:center;" /></div><div class="range-labels"><span>18 yrs</span><span>60 yrs</span></div></div>
+          <div class="filter-group"><label>Profession</label><select><option value="">All Professions</option><option>Engineer</option><option>Doctor</option><option>CA/Finance</option><option>IAS/IPS</option><option>Business</option><option>Teacher</option><option>IT Professional</option></select></div>
+          <div class="filter-group"><label>Education</label><select><option value="">Any Education</option><option>B.Tech/B.E.</option><option>MBBS/MD</option><option>MBA</option><option>CA</option><option>Ph.D</option></select></div>
+          <div class="filter-group"><label>City</label><select><option value="">Any City</option><option>Mumbai</option><option>Delhi</option><option>Bangalore</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option><option>Jaipur</option><option>Kolkata</option></select></div>
+          <div class="filter-group"><label>Marital Status</label><select><option value="">Any</option><option>Never Married</option><option>Divorced</option><option>Widowed</option></select></div>
+          <div class="filter-group"><label>Mother Tongue</label><select><option value="">Any Language</option><option>Hindi</option><option>Tamil</option><option>Telugu</option><option>Kannada</option><option>Marathi</option><option>Bengali</option><option>Gujarati</option></select></div>
+          <button class="btn-filter-apply"><i class="fas fa-search me-2"></i>Apply Filters</button>
+          <button class="btn-filter-reset">Reset All Filters</button>
+        </div>
+      </div>
+
+      <!-- Profiles Grid -->
+      <div class="col-lg-9" data-aos="fade-left">
+        <!-- Toolbar -->
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+          <span class="profile-count-badge"><i class="fas fa-users me-1"></i> 2,847 Profiles Found</span>
+          <div class="d-flex align-items-center gap-2">
+            <select class="sort-select"><option>Sort: Best Match</option><option>Sort: Newest</option><option>Sort: Age (Low-High)</option><option>Sort: Age (High-Low)</option></select>
+            <div class="view-toggle"><button class="view-btn active" id="view-grid" aria-label="Grid view"><i class="fas fa-th"></i></button><button class="view-btn" id="view-list" aria-label="List view"><i class="fas fa-list"></i></button></div>
+          </div>
+        </div>
+
+        <!-- Profile Cards -->
+        <div class="row g-3" id="profiles-grid">
+          <!-- Profile 1 -->
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+            <div class="profile-card">
+              <div class="profile-img-wrapper"><img src="https://images.unsplash.com/photo-1494790108755-2616b612e1c7?w=400&q=80" alt="Priya Sharma" class="profile-img" /><span class="profile-match-badge">96% Match</span><span class="profile-verified"><i class="fas fa-check"></i> Verified</span><button class="profile-fav"><i class="far fa-heart"></i></button></div>
+              <div class="profile-body"><h4 class="profile-name">Priya Sharma</h4><div class="profile-meta"><span><i class="fas fa-birthday-cake"></i> 26 yrs</span><span><i class="fas fa-briefcase"></i> Software Engineer</span><span><i class="fas fa-map-marker-alt"></i> Delhi</span></div><div class="profile-interests"><span class="interest-tag">Travel</span><span class="interest-tag">Music</span><span class="interest-tag">Yoga</span></div><button class="btn-connect">Connect Now</button></div>
+            </div>
+          </div>
+          <!-- Profile 2 -->
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+            <div class="profile-card">
+              <div class="profile-img-wrapper"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Rohit Verma" class="profile-img" /><span class="profile-match-badge">94% Match</span><span class="profile-verified"><i class="fas fa-check"></i> Verified</span><button class="profile-fav"><i class="far fa-heart"></i></button></div>
+              <div class="profile-body"><h4 class="profile-name">Rohit Verma</h4><div class="profile-meta"><span><i class="fas fa-birthday-cake"></i> 29 yrs</span><span><i class="fas fa-briefcase"></i> MBBS Doctor</span><span><i class="fas fa-map-marker-alt"></i> Mumbai</span></div><div class="profile-interests"><span class="interest-tag">Cricket</span><span class="interest-tag">Cooking</span><span class="interest-tag">Reading</span></div><button class="btn-connect">Connect Now</button></div>
+            </div>
+          </div>
+          <!-- Profile 3 -->
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="profile-card">
+              <div class="profile-img-wrapper"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&q=80" alt="Ananya Patel" class="profile-img" /><span class="profile-match-badge">92% Match</span><span class="profile-verified"><i class="fas fa-check"></i> Verified</span><button class="profile-fav"><i class="far fa-heart"></i></button></div>
+              <div class="profile-body"><h4 class="profile-name">Ananya Patel</h4><div class="profile-meta"><span><i class="fas fa-birthday-cake"></i> 25 yrs</span><span><i class="fas fa-briefcase"></i> CA</span><span><i class="fas fa-map-marker-alt"></i> Ahmedabad</span></div><div class="profile-interests"><span class="interest-tag">Dance</span><span class="interest-tag">Art</span><span class="interest-tag">Finance</span></div><button class="btn-connect">Connect Now</button></div>
+            </div>
+          </div>
+          <!-- Profile 4 -->
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+            <div class="profile-card">
+              <div class="profile-img-wrapper"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80" alt="Aarav Singh" class="profile-img" /><span class="profile-match-badge">91% Match</span><span class="profile-verified"><i class="fas fa-check"></i> Verified</span><button class="profile-fav"><i class="far fa-heart"></i></button></div>
+              <div class="profile-body"><h4 class="profile-name">Aarav Singh</h4><div class="profile-meta"><span><i class="fas fa-birthday-cake"></i> 31 yrs</span><span><i class="fas fa-briefcase"></i> IAS Officer</span><span><i class="fas fa-map-marker-alt"></i> Jaipur</span></div><div class="profile-interests"><span class="interest-tag">Hiking</span><span class="interest-tag">Photography</span></div><button class="btn-connect">Connect Now</button></div>
+            </div>
+          </div>
+          <!-- Profile 5 -->
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+            <div class="profile-card">
+              <div class="profile-img-wrapper"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&q=80" alt="Kavya Reddy" class="profile-img" /><span class="profile-match-badge">89% Match</span><span class="profile-verified"><i class="fas fa-check"></i> Verified</span><button class="profile-fav"><i class="far fa-heart"></i></button></div>
+              <div class="profile-body"><h4 class="profile-name">Kavya Reddy</h4><div class="profile-meta"><span><i class="fas fa-birthday-cake"></i> 27 yrs</span><span><i class="fas fa-briefcase"></i> MBA Marketing</span><span><i class="fas fa-map-marker-alt"></i> Hyderabad</span></div><div class="profile-interests"><span class="interest-tag">Movies</span><span class="interest-tag">Fitness</span></div><button class="btn-connect">Connect Now</button></div>
+            </div>
+          </div>
+          <!-- Profile 6 -->
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="profile-card">
+              <div class="profile-img-wrapper"><img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=400&q=80" alt="Vikram Nair" class="profile-img" /><span class="profile-match-badge">88% Match</span><span class="profile-verified"><i class="fas fa-check"></i> Verified</span><button class="profile-fav"><i class="far fa-heart"></i></button></div>
+              <div class="profile-body"><h4 class="profile-name">Vikram Nair</h4><div class="profile-meta"><span><i class="fas fa-birthday-cake"></i> 30 yrs</span><span><i class="fas fa-briefcase"></i> IT Manager</span><span><i class="fas fa-map-marker-alt"></i> Bangalore</span></div><div class="profile-interests"><span class="interest-tag">Badminton</span><span class="interest-tag">Cooking</span></div><button class="btn-connect">Connect Now</button></div>
+            </div>
+          </div>
+          <!-- Profile 7 -->
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+            <div class="profile-card">
+              <div class="profile-img-wrapper"><img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=400&q=80" alt="Arjun Khanna" class="profile-img" /><span class="profile-match-badge">87% Match</span><span class="profile-verified"><i class="fas fa-check"></i> Verified</span><button class="profile-fav"><i class="far fa-heart"></i></button></div>
+              <div class="profile-body"><h4 class="profile-name">Arjun Khanna</h4><div class="profile-meta"><span><i class="fas fa-birthday-cake"></i> 28 yrs</span><span><i class="fas fa-briefcase"></i> Architect</span><span><i class="fas fa-map-marker-alt"></i> Chandigarh</span></div><div class="profile-interests"><span class="interest-tag">Design</span><span class="interest-tag">Travel</span></div><button class="btn-connect">Connect Now</button></div>
+            </div>
+          </div>
+          <!-- Profile 8 -->
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+            <div class="profile-card">
+              <div class="profile-img-wrapper"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&q=80" alt="Simran Kaur" class="profile-img" /><span class="profile-match-badge">86% Match</span><span class="profile-verified"><i class="fas fa-check"></i> Verified</span><button class="profile-fav"><i class="far fa-heart"></i></button></div>
+              <div class="profile-body"><h4 class="profile-name">Simran Kaur</h4><div class="profile-meta"><span><i class="fas fa-birthday-cake"></i> 24 yrs</span><span><i class="fas fa-briefcase"></i> Lawyer</span><span><i class="fas fa-map-marker-alt"></i> Amritsar</span></div><div class="profile-interests"><span class="interest-tag">Law</span><span class="interest-tag">Music</span></div><button class="btn-connect">Connect Now</button></div>
+            </div>
+          </div>
+          <!-- Profile 9 -->
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="profile-card">
+              <div class="profile-img-wrapper"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80" alt="Meera Joshi" class="profile-img" /><span class="profile-match-badge">85% Match</span><span class="profile-verified"><i class="fas fa-check"></i> Verified</span><button class="profile-fav"><i class="far fa-heart"></i></button></div>
+              <div class="profile-body"><h4 class="profile-name">Meera Joshi</h4><div class="profile-meta"><span><i class="fas fa-birthday-cake"></i> 26 yrs</span><span><i class="fas fa-briefcase"></i> Dentist</span><span><i class="fas fa-map-marker-alt"></i> Pune</span></div><div class="profile-interests"><span class="interest-tag">Reading</span><span class="interest-tag">Art</span></div><button class="btn-connect">Connect Now</button></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="mt-5 d-flex justify-content-center" aria-label="Profile pagination">
+          <ul class="pagination" style="gap:0.4rem;">
+            <li class="page-item"><a class="page-link" href="#" style="border-radius:8px;color:var(--royal-maroon);border-color:rgba(139,30,63,0.2);">«</a></li>
+            <li class="page-item active"><a class="page-link" href="#" style="border-radius:8px;background:var(--royal-maroon);border-color:var(--royal-maroon);">1</a></li>
+            <li class="page-item"><a class="page-link" href="#" style="border-radius:8px;color:var(--royal-maroon);border-color:rgba(139,30,63,0.2);">2</a></li>
+            <li class="page-item"><a class="page-link" href="#" style="border-radius:8px;color:var(--royal-maroon);border-color:rgba(139,30,63,0.2);">3</a></li>
+            <li class="page-item"><a class="page-link" href="#" style="border-radius:8px;color:var(--royal-maroon);border-color:rgba(139,30,63,0.2);">...</a></li>
+            <li class="page-item"><a class="page-link" href="#" style="border-radius:8px;color:var(--royal-maroon);border-color:rgba(139,30,63,0.2);">48</a></li>
+            <li class="page-item"><a class="page-link" href="#" style="border-radius:8px;color:var(--royal-maroon);border-color:rgba(139,30,63,0.2);">»</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer"><div class="container"><div class="row g-4"><div class="col-lg-4"><div class="footer-brand-logo">Vivaah<span class="gold">Setu</span></div><p class="footer-tagline">India's most trusted matrimonial platform.</p><div class="footer-social"><a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-btn"><i class="fab fa-instagram"></i></a><a href="#" class="social-btn"><i class="fab fa-twitter"></i></a></div></div><div class="col-lg-2 col-6"><h5 class="footer-heading">Pages</h5><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="profiles.html">Profiles</a></li><li><a href="membership.html">Membership</a></li><li><a href="stories.html">Stories</a></li><li><a href="contact.html">Contact</a></li></ul></div><div class="col-lg-2 col-6"><h5 class="footer-heading">Account</h5><ul class="footer-links"><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div><div class="col-lg-4"><h5 class="footer-heading">Contact</h5><div class="footer-contact-item"><i class="fas fa-envelope"></i><span>support@vivaahsetu.com</span></div><div class="footer-contact-item"><i class="fas fa-phone"></i><span>+91 98765 43210</span></div></div></div><div class="footer-bottom"><p class="footer-copyright">© 2026 <span>VivaahSetu</span> | Designed & Developed by <span>Shubham Narware</span></p></div></div></footer>
+
+<a href="https://wa.me/919876543210" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<button class="back-to-top"><i class="fas fa-chevron-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
