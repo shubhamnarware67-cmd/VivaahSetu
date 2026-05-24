@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | VivaahSetu</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" /><link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .live-chat-widget {
+      background: linear-gradient(135deg, #0f0f1a, #1a0a10);
+      border: 1px solid rgba(212,175,55,0.2);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+    }
+    .chat-header {
+      background: var(--gradient-primary);
+      padding: 1rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .chat-avatar-sm {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.4); object-fit: cover;
+    }
+    .chat-status-dot {
+      width: 10px; height: 10px; background: #28a745;
+      border-radius: 50%; display: inline-block;
+      animation: pulse-green 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse-green {
+      0%,100%{box-shadow:0 0 0 0 rgba(40,167,69,0.5);}
+      50%{box-shadow:0 0 0 6px rgba(40,167,69,0);}
+    }
+    .chat-messages {
+      padding: 1.25rem; min-height: 200px;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .chat-bubble {
+      max-width: 85%; padding: 0.75rem 1rem;
+      border-radius: 18px; font-size: 0.85rem; line-height: 1.5;
+    }
+    .chat-bubble.received {
+      background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.85);
+      border-bottom-left-radius: 4px; align-self: flex-start;
+    }
+    .chat-bubble.sent {
+      background: var(--royal-maroon); color: #fff;
+      border-bottom-right-radius: 4px; align-self: flex-end;
+    }
+    .chat-input-row {
+      padding: 1rem 1.25rem; border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; gap: 0.75rem;
+    }
+    .chat-input {
+      flex: 1; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 25px;
+      color: #fff; padding: 0.6rem 1rem; font-family: var(--font-body); font-size: 0.85rem;
+    }
+    .chat-input::placeholder { color: rgba(255,255,255,0.4); }
+    .chat-input:focus { outline: none; border-color: var(--royal-gold); }
+    .chat-send-btn {
+      width: 40px; height: 40px; background: var(--royal-gold);
+      border: none; border-radius: 50%; color: var(--elegant-dark);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: var(--transition); flex-shrink: 0;
+    }
+    .chat-send-btn:hover { background: var(--royal-gold-light); transform: scale(1.1); }
+    .office-hours-card {
+      background: var(--gradient-card);
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: var(--border-radius);
+      padding: 1.5rem;
+    }
+    .hours-row {
+      display: flex; justify-content: space-between;
+      padding: 0.6rem 0; border-bottom: 1px solid rgba(0,0,0,0.05);
+      font-size: 0.875rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: var(--elegant-dark); font-weight: 500; }
+    .hours-time { color: var(--royal-maroon); font-weight: 600; }
+    [data-theme="dark"] .hours-day { color: #e8e8e8; }
+    [data-theme="dark"] .hours-row { border-color: rgba(255,255,255,0.05); }
+  </style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-content"><div class="loader-logo">Vivaah<span>Setu</span></div><div class="loader-spinner"></div></div></div>
+<div id="scroll-progress"></div>
+
+<!-- Navbar -->
+<nav class="navbar-main navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Vivaah<span class="brand-gold">Setu</span></a>
+    <div class="d-flex align-items-center gap-2 d-lg-none"><button class="dark-mode-toggle"><i class="fas fa-moon"></i></button><button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span style="color:#fff;font-size:1.4rem;"><i class="fas fa-bars"></i></span></button></div>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="profiles.html">Browse Profiles</a></li>
+        <li class="nav-item"><a class="nav-link" href="membership.html">Membership</a></li>
+        <li class="nav-item"><a class="nav-link" href="stories.html">Success Stories</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2"><button class="dark-mode-toggle d-none d-lg-flex"><i class="fas fa-moon"></i></button><a href="login.html" class="nav-link btn-nav-login">Login</a><a href="register.html" class="btn-nav-register">Register Free</a></div>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Hero -->
+<section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1920&q=80');">
+  <div class="page-hero-bg"></div><div class="hero-overlay"></div>
+  <div class="container page-hero-content" data-aos="fade-up">
+    <h1 class="page-hero-title">Get In <span style="color:var(--royal-gold)">Touch</span></h1>
+    <p class="page-hero-subtitle">We're here to help you find your perfect match</p>
+    <div class="breadcrumb-custom"><a href="index.html">Home</a><span>/</span><span style="color:#fff">Contact</span></div>
+  </div>
+</section>
+
+<!-- Contact Info Cards -->
+<section class="section-padding" style="background:var(--cream-white);">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag"><i class="fas fa-headset"></i> Support</span>
+      <h2 class="section-title">We're Always <span class="maroon-accent">Here For You</span></h2>
+      <p class="section-subtitle mx-auto">Reach out to our dedicated team of matrimonial experts anytime.</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+          <h5>Call Us</h5>
+          <p>+91 98765 43210</p>
+          <p>+91 11 4567 8900</p>
+          <a href="tel:+919876543210" class="btn-primary-luxury mt-2" style="font-size:0.8rem;padding:0.5rem 1.2rem;">Call Now</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-envelope-open-text"></i></div>
+          <h5>Email Us</h5>
+          <p>support@vivaahsetu.com</p>
+          <p>hello@vivaahsetu.com</p>
+          <a href="mailto:support@vivaahsetu.com" class="btn-primary-luxury mt-2" style="font-size:0.8rem;padding:0.5rem 1.2rem;">Send Email</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+          <h5>WhatsApp</h5>
+          <p>+91 98765 43210</p>
+          <p>Available 9 AM – 9 PM</p>
+          <a href="https://wa.me/919876543210" target="_blank" class="btn-primary-luxury mt-2" style="font-size:0.8rem;padding:0.5rem 1.2rem;">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <h5>Visit Us</h5>
+          <p>Cyber City, Gurugram</p>
+          <p>Haryana — 122002</p>
+          <a href="#map-section" class="btn-primary-luxury mt-2" style="font-size:0.8rem;padding:0.5rem 1.2rem;">Get Directions</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Form + Live Chat -->
+    <div class="row g-5">
+      <!-- Contact Form -->
+      <div class="col-lg-7" data-aos="fade-right">
+        <div class="contact-form-wrapper">
+          <h3 style="font-family:var(--font-heading);font-size:1.6rem;color:var(--elegant-dark);margin-bottom:0.5rem;">Send Us a <span style="color:var(--royal-maroon)">Message</span></h3>
+          <p style="color:var(--text-muted);font-size:0.875rem;margin-bottom:2rem;">Fill in the form and our team will respond within 2 hours.</p>
+
+          <form id="contact-form" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="floating-label-group">
+                  <input type="text" id="name" placeholder=" " required />
+                  <label for="name">Full Name *</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="floating-label-group">
+                  <input type="email" id="email" placeholder=" " required />
+                  <label for="email">Email Address *</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="floating-label-group">
+                  <input type="tel" id="phone" placeholder=" " />
+                  <label for="phone">Phone Number</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="floating-label-group">
+                  <select id="subject">
+                    <option value="" disabled selected></option>
+                    <option>Profile Help</option>
+                    <option>Membership / Billing</option>
+                    <option>Account Issue</option>
+                    <option>Safety Concern</option>
+                    <option>Matchmaking Help</option>
+                    <option>Other</option>
+                  </select>
+                  <label for="subject">Subject *</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="floating-label-group">
+                  <textarea id="message" rows="5" placeholder=" " required style="resize:none;"></textarea>
+                  <label for="message">Your Message *</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div style="display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:1rem;">
+                  <input type="checkbox" id="privacy-check" style="width:16px;height:16px;margin-top:3px;accent-color:var(--royal-maroon);" />
+                  <label for="privacy-check" style="font-size:0.8rem;color:var(--text-muted);">I agree to the <a href="#" style="color:var(--royal-maroon);">Privacy Policy</a> and consent to being contacted by VivaahSetu.</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-primary-luxury" style="width:100%;justify-content:center;padding:1rem;font-size:1rem;">
+                  <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Live Chat Widget + Hours -->
+      <div class="col-lg-5" data-aos="fade-left">
+        <!-- Live Chat -->
+        <div class="live-chat-widget mb-4">
+          <div class="chat-header">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&q=80" alt="Support" class="chat-avatar-sm" />
+            <div>
+              <div style="color:#fff;font-weight:600;font-size:0.9rem;">Priya — Support Agent</div>
+              <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.75rem;color:rgba(255,255,255,0.75);">
+                <span class="chat-status-dot"></span> Online Now
+              </div>
+            </div>
+            <span style="margin-left:auto;background:rgba(255,255,255,0.15);padding:0.25rem 0.75rem;border-radius:20px;font-size:0.7rem;color:#fff;">Live Chat</span>
+          </div>
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-bubble received">
+              🙏 Namaste! Welcome to VivaahSetu Support. How can I help you find your perfect match today?
+            </div>
+            <div class="chat-bubble received">
+              Whether it's profile help, membership queries, or matchmaking advice — I'm here for you!
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chat-input" class="chat-input" placeholder="Type your message..." />
+            <button class="chat-send-btn" id="chat-send-btn" aria-label="Send message">
+              <i class="fas fa-paper-plane" style="font-size:0.8rem;"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Office Hours -->
+        <div class="office-hours-card">
+          <h5 style="font-family:var(--font-heading);color:var(--elegant-dark);margin-bottom:1rem;font-size:1rem;"><i class="fas fa-clock me-2" style="color:var(--royal-maroon)"></i>Office Hours</h5>
+          <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">9:00 AM – 8:00 PM</span></div>
+          <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">10:00 AM – 6:00 PM</span></div>
+          <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">10:00 AM – 4:00 PM</span></div>
+          <div class="hours-row"><span class="hours-day">WhatsApp Support</span><span class="hours-time">9:00 AM – 9:00 PM</span></div>
+          <div style="margin-top:1rem;background:rgba(139,30,63,0.06);border-radius:8px;padding:0.75rem;font-size:0.8rem;color:var(--text-muted);">
+            <i class="fas fa-info-circle me-1" style="color:var(--royal-maroon)"></i>
+            Emergency support available 24/7 for Premium members.
+          </div>
+        </div>
+
+        <!-- Social Links -->
+        <div style="margin-top:1.5rem;">
+          <h5 style="font-family:var(--font-heading);color:var(--elegant-dark);font-size:1rem;margin-bottom:1rem;">Follow Us</h5>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a href="#" style="display:flex;align-items:center;gap:0.5rem;padding:0.5rem 1rem;background:rgba(24,119,242,0.1);border:1px solid rgba(24,119,242,0.2);border-radius:8px;color:#1877f2;font-size:0.8rem;font-weight:500;transition:var(--transition);" onmouseover="this.style.background='#1877f2';this.style.color='#fff'" onmouseout="this.style.background='rgba(24,119,242,0.1)';this.style.color='#1877f2'"><i class="fab fa-facebook-f"></i> Facebook</a>
+            <a href="#" style="display:flex;align-items:center;gap:0.5rem;padding:0.5rem 1rem;background:rgba(225,48,108,0.1);border:1px solid rgba(225,48,108,0.2);border-radius:8px;color:#e1306c;font-size:0.8rem;font-weight:500;transition:var(--transition);" onmouseover="this.style.background='#e1306c';this.style.color='#fff'" onmouseout="this.style.background='rgba(225,48,108,0.1)';this.style.color='#e1306c'"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="#" style="display:flex;align-items:center;gap:0.5rem;padding:0.5rem 1rem;background:rgba(29,161,242,0.1);border:1px solid rgba(29,161,242,0.2);border-radius:8px;color:#1da1f2;font-size:0.8rem;font-weight:500;transition:var(--transition);" onmouseover="this.style.background='#1da1f2';this.style.color='#fff'" onmouseout="this.style.background='rgba(29,161,242,0.1)';this.style.color='#1da1f2'"><i class="fab fa-twitter"></i> Twitter</a>
+            <a href="#" style="display:flex;align-items:center;gap:0.5rem;padding:0.5rem 1rem;background:rgba(255,0,0,0.08);border:1px solid rgba(255,0,0,0.15);border-radius:8px;color:#ff0000;font-size:0.8rem;font-weight:500;transition:var(--transition);" onmouseover="this.style.background='#ff0000';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,0,0,0.08)';this.style.color='#ff0000'"><i class="fab fa-youtube"></i> YouTube</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map Section -->
+<section id="map-section" class="section-padding-sm" style="background:var(--soft-pink);">
+  <div class="container" data-aos="fade-up">
+    <div class="text-center mb-4">
+      <span class="section-tag"><i class="fas fa-map"></i> Location</span>
+      <h2 class="section-title">Find <span class="maroon-accent">Our Office</span></h2>
+    </div>
+    <div class="map-wrapper shadow-lg">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.0!2d77.0855!3d28.4947!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d18eed6ca9f7b%3A0xa9a4ccb4a4d05e5a!2sCyber%20City%2C%20Gurugram%2C%20Haryana!5e0!3m2!1sen!2sin!4v1234567890"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="VivaahSetu Office Location">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section section-padding">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag"><i class="fas fa-question-circle"></i> FAQ</span>
+      <h2 class="section-title">Common <span class="gold-accent">Questions</span></h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="faq-item active" data-aos="fade-up">
+          <div class="faq-question"><h6>How do I report a suspicious profile?</h6><span class="faq-icon"><i class="fas fa-plus"></i></span></div>
+          <div class="faq-answer"><p>Click the "Report" button on any profile, or email safety@vivaahsetu.com. Our trust & safety team reviews all reports within 2 hours and takes immediate action.</p></div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+          <div class="faq-question"><h6>How long does profile verification take?</h6><span class="faq-icon"><i class="fas fa-plus"></i></span></div>
+          <div class="faq-answer"><p>Basic verification is instant. Full document verification (Aadhaar, PAN) takes 4–24 hours. Video verification is completed within 48 hours on business days.</p></div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+          <div class="faq-question"><h6>Can I request a refund for my membership?</h6><span class="faq-icon"><i class="fas fa-plus"></i></span></div>
+          <div class="faq-answer"><p>Yes. We offer a full refund within 7 days of purchase, no questions asked. Email billing@vivaahsetu.com with your order ID and we'll process it within 3 business days.</p></div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+          <div class="faq-question"><h6>How do I delete my account?</h6><span class="faq-icon"><i class="fas fa-plus"></i></span></div>
+          <div class="faq-answer"><p>Go to Settings → Privacy → Delete Account, or email us at support@vivaahsetu.com. Account deletion is permanent and all data is removed within 30 days per our privacy policy.</p></div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+          <div class="faq-question"><h6>Is VivaahSetu available outside India?</h6><span class="faq-icon"><i class="fas fa-plus"></i></span></div>
+          <div class="faq-answer"><p>Yes! VivaahSetu is available for NRIs and Indian diaspora worldwide. We have dedicated NRI profiles and support for members in USA, UK, Canada, UAE, Australia and more.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand-logo">Vivaah<span class="gold">Setu</span></div>
+        <p class="footer-tagline">India's most trusted matrimonial platform where families connect with trust, love, and forever bonds.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <h5 class="footer-heading">Pages</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+          <li><a href="profiles.html">Profiles</a></li><li><a href="membership.html">Membership</a></li>
+          <li><a href="stories.html">Stories</a></li><li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <h5 class="footer-heading">Account</h5>
+        <ul class="footer-links">
+          <li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li>
+          <li><a href="#">My Profile</a></li><li><a href="#">Settings</a></li>
+          <li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <h5 class="footer-heading">Contact Info</h5>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Cyber City, Gurugram, Haryana 122002</span></div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i><span>+91 98765 43210</span></div>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>support@vivaahsetu.com</span></div>
+        <div class="mt-3">
+          <a href="#" class="footer-app-btn"><i class="fab fa-apple"></i><span><span class="footer-app-label">Download on the</span><span class="footer-app-name">App Store</span></span></a>
+          <a href="#" class="footer-app-btn"><i class="fab fa-google-play"></i><span><span class="footer-app-label">Get it on</span><span class="footer-app-name">Google Play</span></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2026 <span>VivaahSetu</span> | Designed & Developed by <span>Shubham Narware</span></p>
+      <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Sitemap</a></div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919876543210" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<button class="back-to-top"><i class="fas fa-chevron-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Live Chat simulation
+  const chatMessages = document.getElementById('chat-messages');
+  const chatInput = document.getElementById('chat-input');
+  const chatSendBtn = document.getElementById('chat-send-btn');
+
+  const agentReplies = [
+    "Thank you for reaching out! Let me look into this for you. 🙏",
+    "Sure! I can help you with that. Could you share a bit more detail?",
+    "Great question! Our support team will follow up on your registered email within 2 hours.",
+    "I completely understand. Let me connect you with our matchmaking expert right away!",
+    "Absolutely! Your concern is noted. We take all feedback very seriously. 💛",
+    "You're in safe hands at VivaahSetu. Your happiness is our mission! 😊"
+  ];
+  let replyIndex = 0;
+
+  const addMessage = (text, type) => {
+    const bubble = document.createElement('div');
+    bubble.className = `chat-bubble ${type}`;
+    bubble.textContent = text;
+    bubble.style.opacity = '0';
+    bubble.style.transform = 'translateY(10px)';
+    chatMessages.appendChild(bubble);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    setTimeout(() => { bubble.style.transition = 'all 0.3s ease'; bubble.style.opacity = '1'; bubble.style.transform = 'translateY(0)'; }, 50);
+  };
+
+  const sendChat = () => {
+    const text = chatInput.value.trim();
+    if (!text) return;
+    addMessage(text, 'sent');
+    chatInput.value = '';
+    setTimeout(() => {
+      addMessage(agentReplies[replyIndex % agentReplies.length], 'received');
+      replyIndex++;
+    }, 1000);
+  };
+
+  chatSendBtn.addEventListener('click', sendChat);
+  chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendChat(); });
+</script>
+</body>
+</html>
