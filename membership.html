@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Membership Plans | VivaahSetu</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" /><link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+<div id="page-loader"><div class="loader-content"><div class="loader-logo">Vivaah<span>Setu</span></div><div class="loader-spinner"></div></div></div>
+<div id="scroll-progress"></div>
+
+<!-- Navbar -->
+<nav class="navbar-main navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Vivaah<span class="brand-gold">Setu</span></a>
+    <div class="d-flex align-items-center gap-2 d-lg-none"><button class="dark-mode-toggle"><i class="fas fa-moon"></i></button><button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span style="color:#fff;font-size:1.4rem;"><i class="fas fa-bars"></i></span></button></div>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="profiles.html">Browse Profiles</a></li>
+        <li class="nav-item"><a class="nav-link active" href="membership.html">Membership</a></li>
+        <li class="nav-item"><a class="nav-link" href="stories.html">Success Stories</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2"><button class="dark-mode-toggle d-none d-lg-flex"><i class="fas fa-moon"></i></button><a href="login.html" class="nav-link btn-nav-login">Login</a><a href="register.html" class="btn-nav-register">Register Free</a></div>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Hero -->
+<section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1920&q=80');">
+  <div class="page-hero-bg"></div><div class="hero-overlay"></div>
+  <div class="container page-hero-content" data-aos="fade-up">
+    <h1 class="page-hero-title">Choose Your <span style="color:var(--royal-gold)">Plan</span></h1>
+    <p class="page-hero-subtitle">Invest in your love story — upgrade your experience</p>
+    <div class="breadcrumb-custom"><a href="index.html">Home</a><span>/</span><span style="color:#fff">Membership</span></div>
+  </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="pricing-section section-padding">
+  <div class="container">
+    <!-- Billing Toggle -->
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag"><i class="fas fa-crown"></i> Premium Plans</span>
+      <h2 class="section-title">Simple, <span class="gold-accent">Transparent</span> Pricing</h2>
+      <p class="section-subtitle mx-auto">Choose the plan that fits your journey. No hidden charges ever.</p>
+      <div class="d-flex justify-content-center mt-4">
+        <div class="billing-toggle">
+          <button class="billing-btn active" id="billing-monthly">Monthly</button>
+          <button class="billing-btn" id="billing-yearly">Yearly <span class="save-badge">Save 25%</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="row g-4 justify-content-center align-items-center">
+      <!-- Free Plan -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="pricing-card">
+          <div class="plan-icon">🆓</div>
+          <div class="plan-name">Free Plan</div>
+          <div class="plan-price"><span class="price-currency">₹</span><span class="price-amount">0</span><span class="price-period">/forever</span></div>
+          <p class="plan-desc">Perfect for getting started. Create your profile and explore matches for free.</p>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> Create Detailed Profile</li>
+            <li><i class="fas fa-check"></i> Browse 50 Profiles/Day</li>
+            <li><i class="fas fa-check"></i> 10 Connection Requests</li>
+            <li><i class="fas fa-check"></i> Basic Search Filters</li>
+            <li class="disabled"><i class="fas fa-times"></i> Unlimited Messaging</li>
+            <li class="disabled"><i class="fas fa-times"></i> Video Calling</li>
+            <li class="disabled"><i class="fas fa-times"></i> AI Match Score</li>
+            <li class="disabled"><i class="fas fa-times"></i> Profile Boost</li>
+            <li class="disabled"><i class="fas fa-times"></i> Verified Badge</li>
+          </ul>
+          <button class="btn-plan" onclick="window.location.href='register.html'">Get Started Free</button>
+        </div>
+      </div>
+
+      <!-- Gold Plan (Recommended) -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="pricing-card popular">
+          <span class="popular-badge">⭐ Most Popular</span>
+          <div class="plan-icon">🥇</div>
+          <div class="plan-name">Gold Plan</div>
+          <div class="plan-price"><span class="price-currency">₹</span><span class="price-amount" id="price-gold">999</span><span class="price-period">/month</span></div>
+          <p class="plan-desc">The perfect balance of features for serious profile seekers. Most chosen plan.</p>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> Unlimited Profile Browsing</li>
+            <li><i class="fas fa-check"></i> Unlimited Connections</li>
+            <li><i class="fas fa-check"></i> Chat & Messaging</li>
+            <li><i class="fas fa-check"></i> Advanced Filters</li>
+            <li><i class="fas fa-check"></i> AI Match Score</li>
+            <li><i class="fas fa-check"></i> 5 Profile Boosts/Month</li>
+            <li><i class="fas fa-check"></i> Gold Verified Badge</li>
+            <li><i class="fas fa-check"></i> Email Support</li>
+            <li class="disabled"><i class="fas fa-times"></i> Video Calling</li>
+          </ul>
+          <button class="btn-plan primary" onclick="window.location.href='register.html'">Start Gold Plan</button>
+        </div>
+      </div>
+
+      <!-- Premium Plan -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="pricing-card">
+          <div class="plan-icon">💎</div>
+          <div class="plan-name">Premium Plan</div>
+          <div class="plan-price"><span class="price-currency">₹</span><span class="price-amount" id="price-premium">1,999</span><span class="price-period">/month</span></div>
+          <p class="plan-desc">The ultimate VIP experience with every feature unlocked for your perfect match.</p>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i> All Gold Features</li>
+            <li><i class="fas fa-check"></i> HD Video Calling</li>
+            <li><i class="fas fa-check"></i> Unlimited Profile Boosts</li>
+            <li><i class="fas fa-check"></i> Priority in Search Results</li>
+            <li><i class="fas fa-check"></i> Diamond Verified Badge</li>
+            <li><i class="fas fa-check"></i> Dedicated Relationship Manager</li>
+            <li><i class="fas fa-check"></i> Background Verification</li>
+            <li><i class="fas fa-check"></i> 24/7 Priority Support</li>
+            <li><i class="fas fa-check"></i> Exclusive Matchmaking Events</li>
+          </ul>
+          <button class="btn-plan" onclick="window.location.href='register.html'">Go Premium</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compare Table -->
+    <div class="mt-5 pt-3" data-aos="fade-up">
+      <h3 class="text-center section-title mb-4">Detailed <span class="gold-accent">Comparison</span></h3>
+      <div class="compare-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Features</th>
+              <th class="text-center">Free</th>
+              <th class="text-center" style="background:var(--royal-maroon-dark);">Gold ⭐</th>
+              <th class="text-center">Premium 💎</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Profile Browsing</td><td class="text-center">50/day</td><td class="text-center">Unlimited</td><td class="text-center">Unlimited</td></tr>
+            <tr><td>Connection Requests</td><td class="text-center">10/month</td><td class="text-center">Unlimited</td><td class="text-center">Unlimited</td></tr>
+            <tr><td>Messaging</td><td class="text-center"><i class="fas fa-times check-no"></i></td><td class="text-center"><i class="fas fa-check check-yes"></i></td><td class="text-center"><i class="fas fa-check check-yes"></i></td></tr>
+            <tr><td>Video Calling</td><td class="text-center"><i class="fas fa-times check-no"></i></td><td class="text-center"><i class="fas fa-times check-no"></i></td><td class="text-center"><i class="fas fa-check check-yes"></i></td></tr>
+            <tr><td>AI Match Score</td><td class="text-center"><i class="fas fa-times check-no"></i></td><td class="text-center"><i class="fas fa-check check-yes"></i></td><td class="text-center"><i class="fas fa-check check-yes"></i></td></tr>
+            <tr><td>Profile Boost</td><td class="text-center"><i class="fas fa-times check-no"></i></td><td class="text-center">5/month</td><td class="text-center">Unlimited</td></tr>
+            <tr><td>Verified Badge</td><td class="text-center"><i class="fas fa-times check-no"></i></td><td class="text-center">Gold</td><td class="text-center">Diamond</td></tr>
+            <tr><td>Dedicated Manager</td><td class="text-center"><i class="fas fa-times check-no"></i></td><td class="text-center"><i class="fas fa-times check-no"></i></td><td class="text-center"><i class="fas fa-check check-yes"></i></td></tr>
+            <tr><td>Background Check</td><td class="text-center"><i class="fas fa-times check-no"></i></td><td class="text-center"><i class="fas fa-times check-no"></i></td><td class="text-center"><i class="fas fa-check check-yes"></i></td></tr>
+            <tr><td>Support</td><td class="text-center">Email</td><td class="text-center">Email + Chat</td><td class="text-center">24/7 Priority</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Guarantee Section -->
+    <div class="row g-4 mt-5">
+      <div class="col-md-4 text-center" data-aos="fade-up" data-aos-delay="0">
+        <div class="value-card"><span class="value-icon">🔒</span><h5>Secure Payment</h5><p>100% secure payment via Razorpay, UPI, Net Banking & Cards.</p></div>
+      </div>
+      <div class="col-md-4 text-center" data-aos="fade-up" data-aos-delay="100">
+        <div class="value-card"><span class="value-icon">↩️</span><h5>7-Day Refund</h5><p>Not satisfied? Get a full refund within 7 days, no questions asked.</p></div>
+      </div>
+      <div class="col-md-4 text-center" data-aos="fade-up" data-aos-delay="200">
+        <div class="value-card"><span class="value-icon">🎯</span><h5>Cancel Anytime</h5><p>No lock-in. Cancel your subscription anytime with zero hassle.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ for Plans -->
+<section class="faq-section section-padding-sm">
+  <div class="container">
+    <h3 class="section-title text-center mb-4" data-aos="fade-up">Plan <span class="gold-accent">FAQs</span></h3>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="faq-item active" data-aos="fade-up">
+          <div class="faq-question"><h6>Can I upgrade my plan later?</h6><span class="faq-icon"><i class="fas fa-plus"></i></span></div>
+          <div class="faq-answer"><p>Yes! You can upgrade your plan at any time. The remaining days of your current plan will be prorated and added to your new plan.</p></div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+          <div class="faq-question"><h6>What payment methods are accepted?</h6><span class="faq-icon"><i class="fas fa-plus"></i></span></div>
+          <div class="faq-answer"><p>We accept all major payment methods including UPI, Debit/Credit Cards, Net Banking, and EMI options through Razorpay.</p></div>
+        </div>
+        <div class="faq-item" data-aos="fade-up">
+          <div class="faq-question"><h6>Is my subscription auto-renewed?</h6><span class="faq-icon"><i class="fas fa-plus"></i></span></div>
+          <div class="faq-answer"><p>By default, subscriptions are not auto-renewed. You will receive a reminder 3 days before expiry to renew manually.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer"><div class="container"><div class="row g-4"><div class="col-lg-4"><div class="footer-brand-logo">Vivaah<span class="gold">Setu</span></div><p class="footer-tagline">India's most trusted matrimonial platform.</p><div class="footer-social"><a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-btn"><i class="fab fa-instagram"></i></a><a href="#" class="social-btn"><i class="fab fa-twitter"></i></a></div></div><div class="col-lg-2 col-6"><h5 class="footer-heading">Pages</h5><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="profiles.html">Profiles</a></li><li><a href="membership.html">Membership</a></li><li><a href="stories.html">Stories</a></li><li><a href="contact.html">Contact</a></li></ul></div><div class="col-lg-2 col-6"><h5 class="footer-heading">Account</h5><ul class="footer-links"><li><a href="login.html">Login</a></li><li><a href="register.html">Register</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div><div class="col-lg-4"><h5 class="footer-heading">Contact</h5><div class="footer-contact-item"><i class="fas fa-envelope"></i><span>support@vivaahsetu.com</span></div><div class="footer-contact-item"><i class="fas fa-phone"></i><span>+91 98765 43210</span></div></div></div><div class="footer-bottom"><p class="footer-copyright">© 2026 <span>VivaahSetu</span> | Designed & Developed by <span>Shubham Narware</span></p></div></div></footer>
+
+<a href="https://wa.me/919876543210" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<button class="back-to-top"><i class="fas fa-chevron-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
