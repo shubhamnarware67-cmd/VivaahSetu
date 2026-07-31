@@ -10,7 +10,7 @@
 
 <br/>
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Visit_Site-c8960c?style=for-the-badge&labelColor=7b1e1e)](https://shubhamnarware67-cmd.github.io/VivaahSetu)
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Visit_Site-c8960c?style=for-the-badge&labelColor=7b1e1e)](https://shubhamnarware67-cmd.github.io/VivaahSetu/))
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/shubhamnarware67-cmd)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Shubham_Narware-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/shubham-narware-5235a7298/)
 
